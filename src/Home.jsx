@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 // Edit these details to make the site yours.
 const mentor = {
   name: "JEFF ICT",
@@ -50,17 +52,44 @@ const button =
 const wrap = "mx-auto max-w-5xl px-6";
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen scroll-smooth bg-slate-50 text-slate-900 antialiased">
       <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white">
-      <header className={`${wrap} flex items-center justify-between py-6`}>
-        <a href="#" className="text-3xl font-bold">{mentor.name}</a>
-        <nav className="flex gap-6 text-sm text-slate-300">
-          <a href="#learn" className="hover:text-emerald-300">Lessons</a>
-          <a href="#plans" className="hover:text-emerald-300">Mentorship</a>
-          <a href="#contact" className="hover:text-emerald-300">Contact</a>
-        </nav>
-      </header>
+        <header className={`${wrap} relative flex items-center justify-between py-6`}>
+          <a href="#" className="text-3xl font-bold">{mentor.name}</a>
+          <button
+            type="button"
+            className="rounded-md p-2 text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 md:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <svg
+              aria-hidden="true"
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {menuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18 18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+          <nav
+            id="primary-navigation"
+            className={`${menuOpen ? "flex" : "hidden"} absolute left-6 right-6 top-full z-10 flex-col gap-4 rounded-lg bg-slate-900 p-4 text-sm text-slate-300 shadow-lg md:static md:flex md:flex-row md:gap-6 md:bg-transparent md:p-0 md:shadow-none`}
+          >
+            <a href="#learn" className="hover:text-emerald-300" onClick={() => setMenuOpen(false)}>Lessons</a>
+            <a href="#plans" className="hover:text-emerald-300" onClick={() => setMenuOpen(false)}>Mentorship</a>
+            <a href="#contact" className="hover:text-emerald-300" onClick={() => setMenuOpen(false)}>Contact</a>
+          </nav>
+        </header>
 
         <section className={`${wrap} grid items-center gap-12 py-16 md:grid-cols-2 md:py-24`}>
           <div>
