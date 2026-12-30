@@ -1,10 +1,11 @@
 import { useState } from "react";
+import picture from "./assets/jeffimg.jpeg"
 
-// Edit these details to make the site yours.
 const mentor = {
   name: "JEFF ICT",
   whatsapp: "2349112510734", // country code + number, no "+" or spaces
-  email: "hello@example.com",
+  email: "Jefferyokoye@gmail.com",
+  pic: picture
 };
 
 const lessons = [
@@ -145,10 +146,11 @@ export default function Home() {
         <section className="bg-emerald-50 py-16">
           <div className={`${wrap} grid gap-10 md:grid-cols-2`}>
             <div>
-              {/* Replace this box with <img src="/mentor.jpg" alt={mentor.name} /> */}
-              <div className="flex h-72 items-center justify-center rounded-2xl bg-emerald-200 text-emerald-900">
-                Your photo here
-              </div>
+              <img
+                src={mentor.pic}
+                alt={mentor.name}
+                className="h-72 w-full rounded-2xl object-cover"
+              />
               <h2 className="mt-6 text-2xl font-semibold">Meet your mentor</h2>
               <p className="mt-3 text-slate-600">
                 Add your story here: how long you’ve traded, how you teach and who you help best.
